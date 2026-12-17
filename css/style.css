@@ -1,0 +1,2549 @@
+/*==========================================================
+                    LENS STUDIO
+        CSS PRINCIPAL - PARTE 1
+==========================================================*/
+
+/*==============================
+        GOOGLE FONTS
+==============================*/
+
+/* Las fuentes Playfair Display y Poppins se cargan desde el <link> de cada HTML. */
+
+/*==============================
+        VARIABLES
+==============================*/
+
+:root{
+
+    --color-background:#0D0D0D;
+    --color-section:#151515;
+
+    --color-gold:#D4AF37;
+    --color-gold-hover:#E4C45A;
+
+    --color-white:#FFFFFF;
+    --color-gray:#D9D9D9;
+
+    --border-color:rgba(255,255,255,.08);
+
+    --shadow:
+    0 20px 60px rgba(0,0,0,.35);
+
+    --transition:.35s ease;
+
+}
+
+/*==============================
+        RESET
+==============================*/
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    background:var(--color-background);
+
+    color:var(--color-white);
+
+    font-family:'Poppins',sans-serif;
+
+    overflow-x:hidden;
+
+    line-height:1.7;
+
+}
+
+img{
+
+    display:block;
+
+    width:100%;
+
+}
+
+a{
+
+    text-decoration:none;
+
+    color:inherit;
+
+}
+
+ul{
+
+    list-style:none;
+
+}
+
+button{
+
+    border:none;
+
+    background:none;
+
+    cursor:pointer;
+
+}
+
+/*==============================
+        CONTENEDOR
+==============================*/
+
+.container{
+
+    width:min(1200px,90%);
+
+    margin:auto;
+
+}
+
+/*==============================
+        SECCIONES
+==============================*/
+
+section{
+
+    padding:120px 0;
+
+}
+
+/*==============================
+        TITULOS
+==============================*/
+
+.section-title{
+
+    text-align:center;
+
+    margin-bottom:70px;
+
+}
+
+.section-title span{
+
+    display:block;
+
+    color:var(--color-gold);
+
+    letter-spacing:4px;
+
+    font-size:.85rem;
+
+    margin-bottom:12px;
+
+}
+
+.section-title h2{
+
+    font-family:'Playfair Display',serif;
+
+    font-size:clamp(2.3rem,4vw,3.8rem);
+
+    font-weight:600;
+
+}
+
+/*==============================
+        BOTONES
+==============================*/
+
+.btn-primary{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:16px 36px;
+
+    border-radius:50px;
+
+    background:var(--color-gold);
+
+    color:#111;
+
+    font-weight:600;
+
+    transition:var(--transition);
+
+}
+
+.btn-primary:hover{
+
+    background:var(--color-gold-hover);
+
+    transform:translateY(-4px);
+
+}
+
+.btn-secondary{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:16px 36px;
+
+    border:1px solid var(--color-white);
+
+    border-radius:50px;
+
+    color:var(--color-white);
+
+    transition:var(--transition);
+
+}
+
+.btn-secondary:hover{
+
+    background:var(--color-white);
+
+    color:#111;
+
+}
+
+/*==============================
+            HEADER
+==============================*/
+
+header{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    z-index:1000;
+
+    transition:.4s;
+
+    backdrop-filter:blur(14px);
+
+    background:rgba(8,8,8,.45);
+
+    border-bottom:1px solid transparent;
+
+}
+
+.header-container{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    height:90px;
+
+}
+
+/*==============================
+            LOGO
+==============================*/
+
+.logo{
+
+    font-family:'Playfair Display',serif;
+
+    font-size:1.8rem;
+
+    letter-spacing:6px;
+
+    font-weight:600;
+
+}
+
+.logo span{
+
+    color:var(--color-gold);
+
+}
+
+/*==============================
+        NAVEGACION
+==============================*/
+
+#navbar ul{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:40px;
+
+}
+
+#navbar a{
+
+    color:var(--color-white);
+
+    font-size:.95rem;
+
+    transition:var(--transition);
+
+    position:relative;
+
+}
+
+#navbar a::after{
+
+    content:"";
+
+    position:absolute;
+
+    bottom:-8px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:0;
+
+    height:2px;
+
+    background:var(--color-gold);
+
+    transition:.3s;
+
+}
+
+#navbar a:hover{
+
+    color:var(--color-gold);
+
+}
+
+#navbar a:hover::after{
+
+    width:100%;
+
+}
+
+/*==============================
+        BOTON HEADER
+==============================*/
+
+.btn-header{
+
+    padding:13px 28px;
+
+    border-radius:50px;
+
+    border:1px solid var(--color-gold);
+
+    color:var(--color-gold);
+
+    transition:var(--transition);
+
+}
+
+.btn-header:hover{
+
+    background:var(--color-gold);
+
+    color:#111;
+
+}
+
+/*==============================
+        MENU MOVIL
+==============================*/
+
+.menu{
+
+    display:none;
+
+    font-size:1.6rem;
+
+    cursor:pointer;
+
+    color:var(--color-white);
+
+}
+
+/*==========================================================
+                    HERO
+==========================================================*/
+
+.hero{
+
+    position:relative;
+
+    width:100%;
+
+    height:100vh;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    overflow:hidden;
+
+}
+
+/*==============================
+        IMAGEN HERO
+==============================*/
+
+.hero-image{
+
+    position:absolute;
+
+    inset:0;
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    object-position:center;
+
+    z-index:1;
+
+    transform:scale(1.05);
+
+}
+
+/*==============================
+        OVERLAY
+==============================*/
+
+.hero-overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+    linear-gradient(
+        to bottom,
+        rgba(0,0,0,.35),
+        rgba(0,0,0,.65),
+        rgba(0,0,0,.90)
+    );
+
+    z-index:2;
+
+}
+
+/*==============================
+        CONTENIDO
+==============================*/
+
+.hero-content{
+
+    position:relative;
+
+    z-index:3;
+
+    max-width:850px;
+
+    text-align:center;
+
+}
+
+/*==============================
+        SUBTITULO
+==============================*/
+
+.hero-subtitle{
+
+    color:var(--color-gold);
+
+    letter-spacing:6px;
+
+    text-transform:uppercase;
+
+    font-size:.9rem;
+
+    margin-bottom:25px;
+
+}
+
+/*==============================
+        TITULO
+==============================*/
+
+.hero h1{
+
+    font-family:'Playfair Display',serif;
+
+    font-size:clamp(3rem,6vw,5.8rem);
+
+    font-weight:600;
+
+    line-height:1.1;
+
+    margin-bottom:30px;
+
+}
+
+/*==============================
+        DESCRIPCION
+==============================*/
+
+.hero-description{
+
+    max-width:700px;
+
+    margin:auto;
+
+    color:var(--color-gray);
+
+    font-size:1.15rem;
+
+    line-height:1.9;
+
+    margin-bottom:50px;
+
+}
+
+/*==============================
+        BOTONES
+==============================*/
+
+.hero-buttons{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:22px;
+
+    flex-wrap:wrap;
+
+}
+
+/*==============================
+        FLECHA
+==============================*/
+
+.scroll-down{
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:35px;
+
+    transform:translateX(-50%);
+
+    z-index:5;
+
+    font-size:1.2rem;
+
+    color:white;
+
+    animation:scrollDown 2s infinite;
+
+}
+
+.scroll-down:hover{
+
+    color:var(--color-gold);
+
+}
+
+/*==============================
+        ANIMACION FLECHA
+==============================*/
+
+@keyframes scrollDown{
+
+    0%{
+
+        transform:
+        translate(-50%,0);
+
+        opacity:.4;
+
+    }
+
+    50%{
+
+        transform:
+        translate(-50%,12px);
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:
+        translate(-50%,0);
+
+        opacity:.4;
+
+    }
+
+}
+
+/*==============================
+        ENTRADA HERO
+==============================*/
+
+.hero-subtitle{
+
+    animation:fadeUp 1s ease forwards;
+
+}
+
+.hero h1{
+
+    animation:fadeUp 1.3s ease forwards;
+
+}
+
+.hero-description{
+
+    animation:fadeUp 1.6s ease forwards;
+
+}
+
+.hero-buttons{
+
+    animation:fadeUp 1.9s ease forwards;
+
+}
+
+/*==============================
+        ANIMACION
+==============================*/
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(35px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/*==========================================================
+                NUESTRA ESENCIA
+==========================================================*/
+
+.about{
+
+    background:var(--color-section);
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+/* Línea decorativa superior */
+
+.about::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:120px;
+
+    height:2px;
+
+    background:var(--color-gold);
+
+}
+
+/*==============================
+        CONTENEDOR
+==============================*/
+
+.about-container{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:90px;
+
+    align-items:center;
+
+}
+
+/*==============================
+        IMAGEN
+==============================*/
+
+.about-image{
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:20px;
+
+    box-shadow:var(--shadow);
+
+}
+
+.about-image img{
+
+    width:100%;
+
+    height:650px;
+
+    object-fit:cover;
+
+    transition:1s;
+
+}
+
+.about-image:hover img{
+
+    transform:scale(1.08);
+
+}
+
+/* Marco dorado */
+
+.about-image::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:20px;
+
+    border:1px solid rgba(212,175,55,.45);
+
+    border-radius:14px;
+
+    pointer-events:none;
+
+}
+
+/*==============================
+        TEXTO
+==============================*/
+
+.about-text span{
+
+    display:inline-block;
+
+    color:var(--color-gold);
+
+    letter-spacing:4px;
+
+    font-size:.85rem;
+
+    margin-bottom:18px;
+
+}
+
+.about-text h2{
+
+    font-family:'Playfair Display',serif;
+
+    font-size:clamp(2.4rem,4vw,4rem);
+
+    line-height:1.2;
+
+    margin-bottom:30px;
+
+}
+
+.about-text p{
+
+    color:var(--color-gray);
+
+    margin-bottom:22px;
+
+    font-size:1.05rem;
+
+    line-height:1.9;
+
+}
+
+/*==============================
+        FRASE
+==============================*/
+
+.about-text blockquote{
+
+    margin-top:40px;
+
+    padding-left:25px;
+
+    border-left:3px solid var(--color-gold);
+
+    font-family:'Playfair Display',serif;
+
+    font-size:1.4rem;
+
+    font-style:italic;
+
+    color:var(--color-white);
+
+}
+
+/*==============================
+        EFECTO HOVER
+==============================*/
+
+.about:hover .about-image img{
+
+    filter:brightness(1.05);
+
+}
+
+/*==============================
+        ANIMACIÓN
+==============================*/
+
+.about-image,
+
+.about-text{
+
+    opacity:0;
+
+    transform:translateY(50px);
+
+    animation:fadeAbout .9s ease forwards;
+
+}
+
+.about-text{
+
+    animation-delay:.25s;
+
+}
+
+@keyframes fadeAbout{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(50px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/*==========================================================
+                    COLECCIONES
+==========================================================*/
+
+.collections{
+
+    background:var(--color-background);
+
+    position:relative;
+
+}
+
+/*==============================
+        GRID
+==============================*/
+
+.grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+
+    gap:35px;
+
+}
+
+/*==============================
+        TARJETAS
+==============================*/
+
+.card{
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:22px;
+
+    background:#111;
+
+    cursor:pointer;
+
+    box-shadow:var(--shadow);
+
+    transition:.45s ease;
+
+}
+
+.card:hover{
+
+    transform:translateY(-10px);
+
+}
+
+/*==============================
+        IMAGEN
+==============================*/
+
+.card img{
+
+    width:100%;
+
+    height:520px;
+
+    object-fit:cover;
+
+    transition:1s;
+
+}
+
+.card:hover img{
+
+    transform:scale(1.08);
+
+}
+
+/*==============================
+        OVERLAY
+==============================*/
+
+.card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:linear-gradient(
+        to top,
+        rgba(0,0,0,.88),
+        rgba(0,0,0,.15),
+        transparent
+    );
+
+    z-index:1;
+
+    transition:.4s;
+
+}
+
+.card:hover::before{
+
+    background:linear-gradient(
+        to top,
+        rgba(0,0,0,.95),
+        rgba(0,0,0,.30),
+        transparent
+    );
+
+}
+
+/*==============================
+        CONTENIDO
+==============================*/
+
+.card-content{
+
+    position:absolute;
+
+    left:35px;
+
+    right:35px;
+
+    bottom:35px;
+
+    z-index:2;
+
+    transition:.45s;
+
+}
+
+.card:hover .card-content{
+
+    transform:translateY(-12px);
+
+}
+
+/*==============================
+        TITULO
+==============================*/
+
+.card-content h3{
+
+    font-family:'Playfair Display',serif;
+
+    font-size:2rem;
+
+    margin-bottom:12px;
+
+}
+
+/*==============================
+        TEXTO
+==============================*/
+
+.card-content p{
+
+    color:rgba(255,255,255,.82);
+
+    margin-bottom:20px;
+
+    line-height:1.7;
+
+}
+
+/*==============================
+        BOTON
+==============================*/
+
+.card-content::after{
+
+    content:"Explorar →";
+
+    display:inline-block;
+
+    color:var(--color-gold);
+
+    font-weight:600;
+
+    letter-spacing:1px;
+
+    opacity:0;
+
+    transform:translateY(15px);
+
+    transition:.4s;
+
+}
+
+.card:hover .card-content::after{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+/*==============================
+        BORDE
+==============================*/
+
+.card::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:18px;
+
+    border:1px solid rgba(255,255,255,.10);
+
+    border-radius:16px;
+
+    opacity:0;
+
+    transition:.45s;
+
+    pointer-events:none;
+
+}
+
+.card:hover::after{
+
+    opacity:1;
+
+}
+
+/*==============================
+        EFECTO DE LUZ
+==============================*/
+
+.card .shine{
+
+    position:absolute;
+
+    top:-100%;
+
+    left:-60%;
+
+    width:50%;
+
+    height:300%;
+
+    background:linear-gradient(
+
+        90deg,
+
+        transparent,
+
+        rgba(255,255,255,.18),
+
+        transparent
+
+    );
+
+    transform:rotate(25deg);
+
+    transition:1.2s;
+
+    pointer-events:none;
+
+}
+
+.card:hover .shine{
+
+    left:150%;
+
+}
+
+/*==============================
+        RESPONSIVE
+==============================*/
+
+@media (max-width:768px){
+
+    .grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .card img{
+
+        height:420px;
+
+    }
+
+    .card-content{
+
+        left:25px;
+
+        right:25px;
+
+        bottom:25px;
+
+    }
+
+    .card-content h3{
+
+        font-size:1.8rem;
+
+    }
+
+}
+
+/*==========================================================
+            EXPERIENCIA LENS STUDIO
+==========================================================*/
+
+.experience{
+
+    background:var(--color-section);
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+/* Línea decorativa */
+
+.experience::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:120px;
+
+    height:2px;
+
+    background:var(--color-gold);
+
+}
+
+/*==============================
+        GRID
+==============================*/
+
+.experience-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+    gap:35px;
+
+    margin-top:70px;
+
+}
+
+/*==============================
+        TARJETAS
+==============================*/
+
+.experience-card{
+
+    position:relative;
+
+    padding:45px 35px;
+
+    border-radius:22px;
+
+    background:rgba(255,255,255,.03);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:blur(12px);
+
+    transition:.45s ease;
+
+    overflow:hidden;
+
+}
+
+/* Luz superior */
+
+.experience-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:3px;
+
+    background:var(--color-gold);
+
+    transform:scaleX(0);
+
+    transition:.4s;
+
+}
+
+.experience-card:hover::before{
+
+    transform:scaleX(1);
+
+}
+
+.experience-card:hover{
+
+    transform:translateY(-12px);
+
+    border-color:rgba(212,175,55,.35);
+
+    box-shadow:
+
+    0 20px 50px rgba(0,0,0,.35);
+
+}
+
+/*==============================
+            ICONO
+==============================*/
+
+.experience-card i{
+
+    font-size:2.7rem;
+
+    color:var(--color-gold);
+
+    margin-bottom:28px;
+
+    transition:.4s;
+
+}
+
+.experience-card:hover i{
+
+    transform:scale(1.1);
+
+}
+
+/*==============================
+            TITULO
+==============================*/
+
+.experience-card h3{
+
+    font-family:'Playfair Display',serif;
+
+    font-size:1.8rem;
+
+    margin-bottom:18px;
+
+}
+
+/*==============================
+            TEXTO
+==============================*/
+
+.experience-card p{
+
+    color:var(--color-gray);
+
+    line-height:1.9;
+
+}
+
+/*==============================
+        EFECTO DE LUZ
+==============================*/
+
+.experience-card::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:180px;
+
+    height:180px;
+
+    background:rgba(212,175,55,.06);
+
+    border-radius:50%;
+
+    top:-90px;
+
+    right:-90px;
+
+    transition:.5s;
+
+}
+
+.experience-card:hover::after{
+
+    transform:scale(1.5);
+
+}
+
+/*==============================
+        ANIMACIÓN
+==============================*/
+
+.experience-card{
+
+    opacity:0;
+
+    transform:translateY(50px);
+
+    animation:experienceFade .8s ease forwards;
+
+}
+
+.experience-card:nth-child(2){
+
+    animation-delay:.15s;
+
+}
+
+.experience-card:nth-child(3){
+
+    animation-delay:.30s;
+
+}
+
+.experience-card:nth-child(4){
+
+    animation-delay:.45s;
+
+}
+
+@keyframes experienceFade{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(50px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/*==============================
+        RESPONSIVE
+==============================*/
+
+@media(max-width:768px){
+
+    .experience-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .experience-card{
+
+        padding:35px 28px;
+
+    }
+
+}
+
+/*==========================================================
+                    CONTACTO
+==========================================================*/
+
+.contact{
+
+    position:relative;
+
+    padding:140px 0;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,.75),
+        rgba(0,0,0,.85)
+    ),
+    url("../imagenes/contacto.jpg") center/cover no-repeat;
+
+    text-align:center;
+
+}
+
+/*==============================
+        CONTENEDOR
+==============================*/
+
+.contact-container{
+
+    max-width:850px;
+
+    margin:auto;
+
+}
+
+/*==============================
+        SUBTITULO
+==============================*/
+
+.contact span{
+
+    display:block;
+
+    color:var(--color-gold);
+
+    letter-spacing:5px;
+
+    font-size:.9rem;
+
+    margin-bottom:20px;
+
+}
+
+/*==============================
+        TITULO
+==============================*/
+
+.contact h2{
+
+    font-family:'Playfair Display', serif;
+
+    font-size:clamp(2.8rem,5vw,4.5rem);
+
+    line-height:1.2;
+
+    margin-bottom:30px;
+
+}
+
+/*==============================
+        TEXTO
+==============================*/
+
+.contact p{
+
+    color:var(--color-gray);
+
+    font-size:1.1rem;
+
+    line-height:2;
+
+    margin-bottom:50px;
+
+}
+
+/*==============================
+        BOTON
+==============================*/
+
+.contact .btn-primary{
+
+    padding:18px 42px;
+
+    font-size:1rem;
+
+    letter-spacing:1px;
+
+}
+
+/*==========================================================
+                    FOOTER
+==========================================================*/
+
+footer{
+
+    background:#090909;
+
+    border-top:1px solid rgba(255,255,255,.08);
+
+    padding:80px 0 40px;
+
+}
+
+/*==============================
+        CONTENEDOR
+==============================*/
+
+.footer-container{
+
+    text-align:center;
+
+}
+
+/*==============================
+        LOGO
+==============================*/
+
+.footer-container h3{
+
+    font-family:'Playfair Display', serif;
+
+    font-size:2rem;
+
+    letter-spacing:5px;
+
+    margin-bottom:15px;
+
+}
+
+.footer-container h3 span{
+
+    color:var(--color-gold);
+
+}
+
+/*==============================
+        TEXTO
+==============================*/
+
+.footer-container p{
+
+    color:var(--color-gray);
+
+}
+
+/*==============================
+        REDES
+==============================*/
+
+.footer-social{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:20px;
+
+    margin:45px 0;
+
+}
+
+.footer-social a{
+
+    width:55px;
+
+    height:55px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#141414;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    transition:.4s;
+
+}
+
+.footer-social a:hover{
+
+    background:var(--color-gold);
+
+    color:#111;
+
+    transform:translateY(-8px);
+
+}
+
+.footer-social i{
+
+    font-size:1.2rem;
+
+}
+
+/*==============================
+        COPYRIGHT
+==============================*/
+
+.copyright{
+
+    margin-top:35px;
+
+    font-size:.9rem;
+
+    color:#888;
+
+}
+
+/*==========================================================
+                RESPONSIVE
+==========================================================*/
+
+@media(max-width:768px){
+
+.contact{
+
+    padding:100px 20px;
+
+}
+
+.contact h2{
+
+    font-size:2.4rem;
+
+}
+
+.contact p{
+
+    font-size:1rem;
+
+}
+
+.footer-social{
+
+    gap:15px;
+
+}
+
+.footer-social a{
+
+    width:48px;
+
+    height:48px;
+
+}
+
+}
+
+/*==========================================================
+                    RESPONSIVE
+==========================================================*/
+
+/*=========================================
+            1200px
+=========================================*/
+
+@media screen and (max-width:1200px){
+
+    .container{
+
+        width:92%;
+
+    }
+
+    .hero h1{
+
+        font-size:4.5rem;
+
+    }
+
+    .about-container{
+
+        gap:60px;
+
+    }
+
+}
+
+/*=========================================
+            992px
+=========================================*/
+
+@media screen and (max-width:992px){
+
+    /* HEADER */
+
+    .menu{
+
+        display:block;
+
+        z-index:1001;
+
+    }
+
+    .btn-header{
+
+        display:none;
+
+    }
+
+    #navbar{
+
+        position:fixed;
+
+        top:90px;
+
+        right:-100%;
+
+        width:300px;
+
+        height:calc(100vh - 90px);
+
+        background:#111;
+
+        transition:.4s;
+
+        padding:50px 30px;
+
+        border-left:1px solid rgba(255,255,255,.08);
+
+    }
+
+    #navbar.active{
+
+        right:0;
+
+    }
+
+    #navbar ul{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:30px;
+
+    }
+
+    #navbar a{
+
+        font-size:1rem;
+
+    }
+
+    /* HERO */
+
+    .hero{
+
+        height:90vh;
+
+    }
+
+    .hero h1{
+
+        font-size:3.8rem;
+
+    }
+
+    .hero-description{
+
+        font-size:1rem;
+
+    }
+
+    /* ABOUT */
+
+    .about-container{
+
+        grid-template-columns:1fr;
+
+        gap:50px;
+
+    }
+
+    .about-image{
+
+        order:-1;
+
+    }
+
+    .about-image img{
+
+        height:500px;
+
+    }
+
+    .about-text{
+
+        text-align:center;
+
+    }
+
+    /* EXPERIENCIA */
+
+    .experience-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+}
+
+/*=========================================
+            768px
+=========================================*/
+
+@media screen and (max-width:768px){
+
+    section{
+
+        padding:90px 0;
+
+    }
+
+    .section-title{
+
+        margin-bottom:50px;
+
+    }
+
+    .section-title h2{
+
+        font-size:2.5rem;
+
+    }
+
+    /* HERO */
+
+    .hero{
+
+        height:100vh;
+
+    }
+
+    .hero h1{
+
+        font-size:3rem;
+
+    }
+
+    .hero-subtitle{
+
+        font-size:.8rem;
+
+        letter-spacing:4px;
+
+    }
+
+    .hero-description{
+
+        font-size:.95rem;
+
+        line-height:1.8;
+
+    }
+
+    .hero-buttons{
+
+        flex-direction:column;
+
+        width:100%;
+
+    }
+
+    .hero-buttons a{
+
+        width:100%;
+
+    }
+
+    /* GRID */
+
+    .grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .card img{
+
+        height:450px;
+
+    }
+
+    /* EXPERIENCIA */
+
+    .experience-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    /* CONTACTO */
+
+    .contact h2{
+
+        font-size:2.5rem;
+
+    }
+
+}
+
+/*=========================================
+            576px
+=========================================*/
+
+@media screen and (max-width:576px){
+
+    .header-container{
+
+        height:80px;
+
+    }
+
+    .logo{
+
+        font-size:1.3rem;
+
+        letter-spacing:3px;
+
+    }
+
+    #navbar{
+
+        top:80px;
+
+        width:100%;
+
+    }
+
+    .hero{
+
+        padding:0 20px;
+
+    }
+
+    .hero h1{
+
+        font-size:2.4rem;
+
+    }
+
+    .hero-description{
+
+        font-size:.9rem;
+
+    }
+
+    .btn-primary,
+
+    .btn-secondary{
+
+        padding:15px 28px;
+
+        font-size:.95rem;
+
+    }
+
+    .about-image img{
+
+        height:420px;
+
+    }
+
+    .about-text h2{
+
+        font-size:2rem;
+
+    }
+
+    .about-text p{
+
+        font-size:.95rem;
+
+    }
+
+    .card img{
+
+        height:350px;
+
+    }
+
+    .card-content{
+
+        left:20px;
+
+        right:20px;
+
+        bottom:20px;
+
+    }
+
+    .card-content h3{
+
+        font-size:1.6rem;
+
+    }
+
+    .experience-card{
+
+        padding:30px 25px;
+
+    }
+
+    .experience-card h3{
+
+        font-size:1.5rem;
+
+    }
+
+    .contact{
+
+        padding:80px 20px;
+
+    }
+
+    .contact h2{
+
+        font-size:2rem;
+
+    }
+
+    .contact p{
+
+        font-size:.95rem;
+
+    }
+
+    .footer-container h3{
+
+        font-size:1.5rem;
+
+    }
+
+}
+
+/*=========================================
+            400px
+=========================================*/
+
+@media screen and (max-width:400px){
+
+    .hero h1{
+
+        font-size:2rem;
+
+    }
+
+    .section-title h2{
+
+        font-size:1.9rem;
+
+    }
+
+    .about-text h2{
+
+        font-size:1.8rem;
+
+    }
+
+    .contact h2{
+
+        font-size:1.8rem;
+
+    }
+
+}
+
+/*==========================================================
+            EFECTOS PREMIUM
+==========================================================*/
+
+/*==============================
+        SCROLL PERSONALIZADO
+==============================*/
+
+::-webkit-scrollbar{
+
+    width:12px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#090909;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:var(--color-gold);
+
+    border-radius:30px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:var(--color-gold-hover);
+
+}
+
+/*==============================
+        SELECCIÓN
+==============================*/
+
+::selection{
+
+    background:var(--color-gold);
+
+    color:#111;
+
+}
+
+/*==============================
+        IMÁGENES
+==============================*/
+
+img{
+
+    transition:.8s ease;
+
+    user-select:none;
+
+}
+
+img:hover{
+
+    filter:brightness(1.03);
+
+}
+
+/*==============================
+        ENLACES
+==============================*/
+
+a{
+
+    transition:.35s ease;
+
+}
+
+/*==============================
+        BOTONES
+==============================*/
+
+.btn-primary,
+.btn-secondary,
+.btn-header{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.btn-primary::before,
+.btn-secondary::before,
+.btn-header::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-120%;
+
+    width:100%;
+
+    height:100%;
+
+    background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.25),
+        transparent
+    );
+
+    transition:.8s;
+
+}
+
+.btn-primary:hover::before,
+.btn-secondary:hover::before,
+.btn-header:hover::before{
+
+    left:120%;
+
+}
+
+/*==============================
+        TARJETAS
+==============================*/
+
+.card,
+.experience-card{
+
+    will-change:transform;
+
+}
+
+/*==============================
+        APARICIÓN
+==============================*/
+
+.fade-up{
+
+    opacity:0;
+
+    transform:translateY(70px);
+
+    transition:1s ease;
+
+}
+
+.fade-up.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+/*==============================
+        FADE LEFT
+==============================*/
+
+.fade-left{
+
+    opacity:0;
+
+    transform:translateX(-70px);
+
+    transition:1s ease;
+
+}
+
+.fade-left.show{
+
+    opacity:1;
+
+    transform:translateX(0);
+
+}
+
+/*==============================
+        FADE RIGHT
+==============================*/
+
+.fade-right{
+
+    opacity:0;
+
+    transform:translateX(70px);
+
+    transition:1s ease;
+
+}
+
+.fade-right.show{
+
+    opacity:1;
+
+    transform:translateX(0);
+
+}
+
+/*==============================
+        ZOOM
+==============================*/
+
+.zoom{
+
+    opacity:0;
+
+    transform:scale(.9);
+
+    transition:.9s ease;
+
+}
+
+.zoom.show{
+
+    opacity:1;
+
+    transform:scale(1);
+
+}
+
+/*==============================
+        HERO
+==============================*/
+
+.hero-image{
+
+    animation:heroZoom 12s linear infinite alternate;
+
+}
+
+@keyframes heroZoom{
+
+    from{
+
+        transform:scale(1);
+
+    }
+
+    to{
+
+        transform:scale(1.08);
+
+    }
+
+}
+
+/*==============================
+        SOMBRAS
+==============================*/
+
+.card:hover{
+
+    box-shadow:
+
+    0 25px 60px rgba(0,0,0,.45);
+
+}
+
+.experience-card:hover{
+
+    box-shadow:
+
+    0 20px 60px rgba(0,0,0,.45);
+
+}
+
+/*==============================
+        LOGO
+==============================*/
+
+.logo{
+
+    transition:.4s;
+
+}
+
+.logo:hover{
+
+    letter-spacing:8px;
+
+}
+
+/*==============================
+        NAVBAR
+==============================*/
+
+#navbar a{
+
+    letter-spacing:.5px;
+
+}
+
+/*==============================
+        TITULOS
+==============================*/
+
+h1,
+h2,
+h3{
+
+    text-wrap:balance;
+
+}
+
+/*==============================
+        PERFORMANCE
+==============================*/
+
+.hero,
+.card,
+.about-image,
+.experience-card{
+
+    transform:translateZ(0);
+
+    backface-visibility:hidden;
+
+}
+
+
+/*==========================================================
+            ENLACES DE CONTACTO
+==========================================================*/
+
+.contact-links{
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:16px 38px;
+
+    margin-top:55px;
+
+}
+
+.contact-links a{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    color:var(--color-gray);
+
+    font-size:.95rem;
+
+    letter-spacing:.5px;
+
+    transition:var(--transition);
+
+}
+
+.contact-links a i{
+
+    color:var(--color-gold);
+
+    font-size:1.15rem;
+
+}
+
+.contact-links a:hover{
+
+    color:var(--color-gold);
+
+}
+
+@media screen and (max-width:576px){
+
+    .contact-links{
+
+        flex-direction:column;
+
+        align-items:center;
+
+        margin-top:40px;
+
+    }
+
+}
+
+
+/*==========================================================
+        ACCESIBILIDAD
+==========================================================*/
+
+:focus-visible{
+
+    outline:2px solid var(--color-gold);
+
+    outline-offset:4px;
+
+}
+
+@media (prefers-reduced-motion:reduce){
+
+    *,
+    *::before,
+    *::after{
+
+        animation-duration:.01ms !important;
+
+        animation-iteration-count:1 !important;
+
+        transition-duration:.01ms !important;
+
+        scroll-behavior:auto !important;
+
+    }
+
+}
